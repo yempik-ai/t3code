@@ -1,0 +1,38 @@
+--- a/lib/temp.js
++++ b/lib/temp.js
+@@ -123,7 +123,7 @@
+   var count = 0;
+   var toDelete;
+   while ((toDelete = filesToDelete.shift()) !== undefined) {
+-    rimrafSync(toDelete, { maxBusyTries: 6 });
++    rimrafSync(toDelete, { maxBusyTries: 6, disableGlob: true });
+     count++;
+   }
+   return count;
+@@ -165,7 +165,7 @@
+     }
+   };
+   while ((toDelete = filesToDelete.shift()) !== undefined) {
+-    rimraf(toDelete, { maxBusyTries: 6 }, rimrafCallback);
++    rimraf(toDelete, { maxBusyTries: 6, disableGlob: true }, rimrafCallback);
+   }
+   return promise;
+ }
+@@ -177,7 +177,7 @@
+   var count = 0;
+   var toDelete;
+   while ((toDelete = dirsToDelete.shift()) !== undefined) {
+-    rimrafSync(toDelete, { maxBusyTries: 6 });
++    rimrafSync(toDelete, { maxBusyTries: 6, disableGlob: true });
+     count++;
+   }
+   return count;
+@@ -219,7 +219,7 @@
+     }
+   };
+   while ((toDelete = dirsToDelete.shift()) !== undefined) {
+-    rimraf(toDelete, { maxBusyTries: 6 }, rimrafCallback);
++    rimraf(toDelete, { maxBusyTries: 6, disableGlob: true }, rimrafCallback);
+   }
+   return promise;
+ }
